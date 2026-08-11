@@ -17,13 +17,13 @@ This is the function that actually populates printer data, using direct `snmpget
 | Serial number | `.1.3.6.1.2.1.43.5.1.1.17.1` (Canon MF-series printers use a vendor-specific OID instead: `.1.3.6.1.4.1.1602.1.2.1.4.0`, matched by brand string) |
 | Color capability | `.1.3.6.1.2.1.43.10.2.1.6.1.1` |
 
-For color-capable printers, it also queries per-cartridge max/level OIDs (`.1.3.6.1.2.1.43.11.1.1.8.x` / `.9.x`) — and **detects cartridge ordering automatically**: it queries the first cartridge's description, and if it contains `"black"`, assumes **KCMY** ordering (seen on some Epson ink printers); otherwise assumes standard **CMYK** ordering. This matters because different printer vendors number their color cartridges in different OID index orders — without this check, toner percentages would be attributed to the wrong color on some brands.
+For color-capable printers, it also queries per-cartridge max/level OIDs (`.1.3.6.1.2.1.43.11.1.1.8.x` / `.9.x`) - and **detects cartridge ordering automatically**: it queries the first cartridge's description, and if it contains `"black"`, assumes **KCMY** ordering (seen on some Epson ink printers); otherwise assumes standard **CMYK** ordering. This matters because different printer vendors number their color cartridges in different OID index orders - without this check, toner percentages would be attributed to the wrong color on some brands.
 
 Existing values (brand, serial, MAC) are only re-queried if not already set (`if (!isset($printer->brand))`), so this is safe to call repeatedly without re-fetching static data every time.
 
 ## `snmpQueryPrinterSupplies()` - dead code, not called anywhere
 
-There is a second SNMP method, `snmpQueryPrinterSupplies()`, marked with a `TODO` comment and mostly commented-out logic (only the "supplies description" OID walk actually executes; the max-capacity and level OID walks are commented out, and nothing is ever saved to a model). Confirmed via search: **this method is never called from anywhere in the codebase.** It appears to be an earlier, abandoned attempt at a generic supplies-walking approach, superseded by the targeted per-OID queries in `snmpQueryPrinter()` above. Safe to ignore — or worth deleting entirely to avoid confusing future maintainers into thinking it's the active code path.
+There is a second SNMP method, `snmpQueryPrinterSupplies()`, marked with a `TODO` comment and mostly commented-out logic (only the "supplies description" OID walk actually executes; the max-capacity and level OID walks are commented out, and nothing is ever saved to a model). Confirmed via search: **this method is never called from anywhere in the codebase.** It appears to be an earlier, abandoned attempt at a generic supplies-walking approach, superseded by the targeted per-OID queries in `snmpQueryPrinter()` above. Safe to ignore - or worth deleting entirely to avoid confusing future maintainers into thinking it's the active code path.
 
 ## Update schedule
 
