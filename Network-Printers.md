@@ -23,7 +23,7 @@ Existing values (brand, serial, MAC) are only re-queried if not already set (`if
 
 ## `snmpQueryPrinterSupplies()` - dead code, not called anywhere
 
-There is a second SNMP method, `snmpQueryPrinterSupplies()`, marked with a `TODO` comment and mostly commented-out logic (only the "supplies description" OID walk actually executes; the max-capacity and level OID walks are commented out, and nothing is ever saved to a model). Confirmed via search: **this method is never called from anywhere in the codebase.** It appears to be an earlier, abandoned attempt at a generic supplies-walking approach, superseded by the targeted per-OID queries in `snmpQueryPrinter()` above. Safe to ignore - or worth deleting entirely to avoid confusing future maintainers into thinking it's the active code path.
+There is a second SNMP method, `snmpQueryPrinterSupplies()`, marked with a `TODO` comment and mostly commented-out logic (only the "supplies description" OID walk actually executes; the max-capacity and level OID walks are commented out, and nothing is ever saved to a model).
 
 ## Update schedule
 
