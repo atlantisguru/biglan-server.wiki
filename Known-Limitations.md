@@ -6,7 +6,7 @@ This page documents intentional design trade-offs and known, currently-unaddress
 
 ## The API Token does not identify a specific machine
 
-**This is by design, not a bug.** The API Token (see [Client-Server Communication](Client Server Communication)) only answers *"is this sender authorized?"* — it carries no per-machine identity. Workstation identity is established completely separately, via hardware fingerprinting (product serial, motherboard serial, UUID, MAC address) in `identifyWorkstation()`.
+**This is by design, not a bug.** The API Token (see [Client-Server Communication](Client-Server-Communication)) only answers *"is this sender authorized?"* — it carries no per-machine identity. Workstation identity is established completely separately, via hardware fingerprinting (product serial, motherboard serial, UUID, MAC address) in `identifyWorkstation()`.
 
 **Implication:** the same token can safely be shared across many workstations (e.g. one token per deployment batch/site when mass-deploying via tools like Faronics Deploy) without weakening machine identity — a shared token doesn't let one workstation impersonate another's *data*, since identity is derived independently.
 
@@ -34,7 +34,7 @@ Both the client (`Service1.cs`) and server (`WorkstationsController::command()`)
 
 ## No firewall rule is created automatically
 
-Neither the Windows MSI installer nor the client itself creates a Windows Firewall inbound rule for port 8080. Without one, the Windows Firewall silently drops inbound Console connection attempts (rather than actively refusing them), which shows up as a ~15 second hang before failing — see [Client-Server Communication](Client Server Communication) for the exact symptom. For mass deployments, it's worth adding a firewall rule as part of the deployment script/package rather than relying on manual per-machine setup.
+Neither the Windows MSI installer nor the client itself creates a Windows Firewall inbound rule for port 8080. Without one, the Windows Firewall silently drops inbound Console connection attempts (rather than actively refusing them), which shows up as a ~15 second hang before failing — see [Client-Server Communication](Client-Server-Communication) for the exact symptom. For mass deployments, it's worth adding a firewall rule as part of the deployment script/package rather than relying on manual per-machine setup.
 
 ## `network_edges` and other per-workstation rows require explicit cleanup on delete
 
