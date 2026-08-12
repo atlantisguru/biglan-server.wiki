@@ -51,4 +51,15 @@ Because the `default` case already renders as a plain line, **`type = "utp"` and
 
 These were all found and fixed while testing a fresh install - kept here for reference in case any are ever accidentally reverted.
 
-1. **Crash on the very first connection ever created**: `edges[edges.length-1].id + 1` assumed at least one existing edge. On an empty `edges` array, `edges.length - 1` evaluates to `-1`, and `array[-1]` is `undefined` in JavaScript (no negative indexing) - `.id` on `undefined` threw. Fixed with
+1. **Crash on the very first connection ever created**: `edges[edges.length-1].id + 1` assumed at least one existing edge. On an empty `edges` array, `edges.length - 1` evaluates to `-1`, and `array[-1]` is `undefined` in JavaScript (no negative indexing) — `.id` on `undefined` threw. Fixed with `edges.length > 0 ? (edges[edges.length-1].id + 1) : 1`.
+2. **UTP connections never got an explicit type**: the `if/else if` chain setting `type`/`label`/`edgeType` per connection type was missing the `edgeType = "utp"` assignment on the UTP branch (present for mono/multi). Harmless visually (see rendering table above) but meant UTP rows were indistinguishable from unset ones in the database.
+3. **`sourceNode, targetNode, edgeAction = null;` didn't reset all three**: the comma operator in JavaScript only evaluates-and-returns the *last* expression: only `edgeAction` was actually being set to `null`; `sourceNode`/`targetNode` silently kept their previous values across clicks. Fixed by resetting all three explicitly, and only after a connection is actually created/deleted (not on every click).
+4. **`Cannot read properties of undefined (reading 'id')`**: the `clickNode`/`rightClickNode` handler read `e.data.node.id` without checking `e.data.node` existed first. Fixed with an early `if (!e.data || !e.data.node) { return; }` guard.
+
+## ForceAtlas2 (physics layout)
+
+`s.startForceAtlas2({ gravity: 1 })` used to run unconditionally on every page load and **never stopped on its own** — with very few connected nodes, this could visibly oscillate/jitter instead of settling. Fixed by adding `slowDown: 5` (dampens per-frame movement) and an automatic `stopForceAtlas2()` after a 3-second `setTimeout`, so the graph still auto-arranges on load but settles instead of running forever. The manual Play (▶) / Pause (⏸) buttons still work independently for re-arranging later (e.g. after adding many new nodes).
+
+## Cleanup on delete
+
+Deleting a workstation, network device, or network printer must remove **both directions** of any edge referencing it (`source = "xxID"` **and** `target = "xxID"`), since which side a node ended up on depends on which one was right-clicked first when the connection was created. `NetworkDevicesController` and `NetworkPrintersController` always did both directions correctly; `WorkstationsController::archiveWorkstation()` was originally missing the `source` side — see [Known Limitations](Known-Limitations) for the full list of what a workstation delete must clean up.
