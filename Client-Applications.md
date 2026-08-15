@@ -7,10 +7,10 @@ BigLan has (or is planned to have) a client for three platforms. This page track
 | Platform | Status | Source on GitHub |
 |---|---|---|
 | Windows (.NET Framework 4.7+, `BigLanService`) | Feature-complete, in production use | [Published](https://github.com/atlantisguru/biglan-client-windows) |
-| Linux (.NET 8, `BigLanService`) | Feature-complete for its current (lightweight) feature set | Not yet published |
+| Linux (.NET 8, `BigLanService`) | Feature-complete for its current (lightweight) feature set | [Published](https://github.com/atlantisguru/biglan-client-linux) |
 | macOS | Does not exist | - |
 
-**Windows client source is now published**, at [biglan-client-windows](https://github.com/atlantisguru/biglan-client-windows). **The Linux client is feature-complete for its current, intentionally lighter-weight scope** (see the comparison below) - it's finished and has been tested against a live server, but its source hasn't been pushed to its own repository yet.
+**Both clients are now published**: [biglan-client-windows](https://github.com/atlantisguru/biglan-client-windows) and [biglan-client-linux](https://github.com/atlantisguru/biglan-client-linux). See the feature comparison below for exactly what each one does and doesn't implement.
 
 ## Feature comparison
 
