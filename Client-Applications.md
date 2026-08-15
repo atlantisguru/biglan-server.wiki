@@ -6,11 +6,11 @@ BigLan has (or is planned to have) a client for three platforms. This page track
 
 | Platform | Status | Source on GitHub |
 |---|---|---|
-| Windows (.NET Framework 4.8, `BigLanService`) | Feature-complete, in production use | Not yet published |
-| Linux (.NET 8, `BigLanService`) | In progress, partial feature set | In progress |
+| Windows (.NET Framework 4.7+, `BigLanService`) | Feature-complete, in production use | [Published](https://github.com/atlantisguru/biglan-client-windows) |
+| Linux (.NET 8, `BigLanService`) | Feature-complete for its current (lightweight) feature set | Not yet published |
 | macOS | Does not exist | - |
 
-**Windows source is not yet on GitHub.** The server repo's `install-biglan.sh` and documentation reference the client only as a downloadable `.msi` (`storage/downloads/`) - the C# source itself (`Service1.cs` etc.) still needs to be pushed to its own repository. Until then, this wiki's descriptions of Windows client behavior are the closest thing to source-level documentation available publicly.
+**Windows client source is now published**, at [biglan-client-windows](https://github.com/atlantisguru/biglan-client-windows). **The Linux client is feature-complete for its current, intentionally lighter-weight scope** (see the comparison below). It's finished and has been tested against a live server, but its source hasn't been pushed to its own repository yet.
 
 ## Feature comparison
 
@@ -26,9 +26,9 @@ Based on the events each client actually sends (see [Client-Server Communication
 | USB storage device detection | Yes | No |
 | AnyDesk / TeamViewer / VNC detection | Yes | No |
 | Print job monitoring | Yes | No |
-| API Token authentication | Yes (DPAPI-protected, registry) | **No - not implemented (yet)** |
-| Key exchange / Console (remote command, port 8080) | Yes | **No - not implemented** |
-| Auto-update channels (a/b) | Yes | Not yet |
+| API Token authentication | Yes (DPAPI-protected, registry) | Yes (AES-256, machine-id-derived key, `config.json`) |
+| Key exchange / Console (remote command, port 8080) | Yes | No |
+| Auto-update channels (a/b) | Yes | No |
 
 The Linux client currently sends exactly these events: `identification`, `boot`, `basic`, `heartbeat`, `shutdown`.
 
