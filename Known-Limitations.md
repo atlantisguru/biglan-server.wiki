@@ -43,3 +43,7 @@ There is no database-level cascading delete (`ON DELETE CASCADE`) between `works
 ## Migrations are not always chronologically ordered by filename
 
 Several early migrations (e.g. `create_workstations_table.php`) do not use Laravel's usual timestamp-prefixed filename convention, and instead rely on plain alphabetical ordering. Newer migrations that depend on an older, non-timestamped migration (e.g. adding a column to a table created elsewhere) must be named carefully so that plain alphabetical sort still produces the correct dependency order - timestamp-prefixing a new migration does **not** guarantee it runs after a non-timestamped one (digits sort before letters in ASCII). See existing examples: `create_apitokens_table_token_hash.php`, `create_workstations_table_ws_user_accounts_is_admin.php`.
+
+## First admin account creation (resolved)
+
+Earlier versions had public self-registration enabled by default, with the first registered user automatically becoming a fully-privileged, auto-confirmed admin - a "race to register first" window right after installation. This has been fixed: registration is now disabled by default (`enable-registration` global setting), and the first admin account is created interactively during installation via `php artisan biglan:create-admin`, tying admin creation to having terminal access to the server rather than to who reaches the registration page first.
